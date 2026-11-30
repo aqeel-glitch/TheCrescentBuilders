@@ -105,25 +105,11 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </details>
 
 <section id="calc" style="padding: 80px 24px; background: #ffffff">
-<div style="max-width: 760px; margin: 0 auto; background: #ffffff; border-radius: 10px; box-shadow: 0 12px 40px rgba(0,0,0,.12); padding: 40px; display: flex; flex-direction: column; gap: 18px; border-top: 5px solid #b49609">
-<h2 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 36px; text-transform: uppercase; color: #343434; text-align: center">Calculate Your Roof Costs</h2>
-<p style="margin: 0; text-align: center; color: #343434; font-size: 16px; font-weight: 700">Enter Your Address To Estimate The Size Of Your Roof:</p>
-<div style="position: relative">
-<label for="addr" style="position: absolute; left: -9999px">Enter Your Address</label>
-<div style="display: flex; align-items: center; gap: 10px; border: 2px solid #d7d2bd; border-radius: 6px; padding: 6px 6px 6px 14px">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b49609" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
-<input id="addr" data-integration="google-places-autocomplete" value="{{addr}}" onInput="{{typeAddr}}" placeholder="Enter Your Address" autocomplete="off" role="combobox" aria-expanded="{{showSug}}" aria-controls="addr-list" style="flex: 1; border: 0; outline: none; font-size: 17px; padding: 10px 0; min-width: 0">
-<sc-if value="{{loading}}" hint-placeholder-val="{{false}}"><span class="spin" role="status" aria-label="Measuring your roof"></span></sc-if>
-</div>
-<sc-if value="{{showSug}}" hint-placeholder-val="{{false}}">
-<div id="addr-list" role="listbox" style="position: absolute; left: 0; right: 0; top: 100%; margin-top: 4px; background: #ffffff; border: 1px solid #e6e3d6; border-radius: 6px; box-shadow: 0 10px 24px rgba(0,0,0,.12); z-index: 5; display: flex; flex-direction: column; overflow: hidden">
-<sc-for list="{{sugs}}" as="g" hint-placeholder-count="5"><button type="button" role="option" onClick="{{g.pick}}" class="sug" style="text-align: left; background: #ffffff; border: 0; border-bottom: 1px solid #f0ede2; padding: 11px 16px; cursor: pointer; font-size: 15px; display: flex; gap: 8px; align-items: baseline"><b>{{g.main}}</b><span style="font-size: 13px; color: #6b6b6b">{{g.secondary}}</span></button></sc-for>
-<span style="align-self: flex-end; padding: 6px 12px; font-size: 11px; color: #6b6b6b">powered by Google</span>
-</div>
-</sc-if>
-</div>
-<sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 0; font-size: 14px; color: #8a2a12; text-align: center">{{err}}</p></sc-if>
-<span style="font-size: 12px; color: #6b6b6b; text-align: center">Prototype: address suggestions, satellite view and roof measurements are simulated until the Google services are connected.</span>
+<div style="max-width: 960px; margin: 0 auto; background: #ffffff; border-radius: 10px; box-shadow: 0 12px 40px rgba(0,0,0,.12); padding: 40px 32px; display: flex; flex-direction: column; gap: 14px; border-top: 5px solid #b49609">
+<h2 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 32px; text-transform: uppercase; color: #343434; text-align: center">Get an instant roof measurement</h2>
+<p style="margin: 0 auto 10px; max-width: 680px; text-align: center; color: #4a4a4a; font-size: 16px; line-height: 1.5">Enter your address to see your roof measured from satellite imagery, then request a quote from The Crescent Builders.</p>
+<div id="cb-roofv-widget" data-roofv-widget data-roofv-key="rv_ijpajejy3crtirvuossfphib" data-roofv-accent="b49609"></div>
+<p class="roofv-credit" style="margin: 6px 0 0; font-size: 13px; color: #6b6b6b; text-align: center">Instant roof measurement powered by <a href="https://roofv.ai">RoofV</a></p>
 </div>
 </section>
 
