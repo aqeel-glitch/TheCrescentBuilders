@@ -192,3 +192,5 @@ window.sendToGHL = function (state) {
     keepalive: true
   }).catch(function () {});
 };
+
+if (document.referrer && document.referrer.indexOf(location.host) !== -1 && !/Estimate\.html/i.test(document.referrer)) { sessionStorage.setItem('cb_ref_page', document.referrer.split('/').pop().split('?').split('#') || 'Home'); }
