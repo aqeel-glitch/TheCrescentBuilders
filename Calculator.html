@@ -504,7 +504,7 @@ class Component extends DCLogic {
       params.append("notes", details || "Submitted via RoofV Instant Roof Measurement Widget");
       fetch("https://leadconnectorhq.com", {
         method: "POST",
-        mode: "no-cors",
+        mode: "no-cors", keepalive: true,
         body: params
       }).catch(function () {});
     });
