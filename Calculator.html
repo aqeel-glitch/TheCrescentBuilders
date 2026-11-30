@@ -473,5 +473,44 @@ class Component extends DCLogic {
 </script>
 <script src="./mobile.js"></script>
 <script src="./reviews-widget.js"></script>
+<script async src="https://roofv.aiembed/v1.js"></script>
+<script>
+(function () {
+  var GHL_WEBHOOK = "https://leadconnectorhq.com";
+  function bindRoofVToGHL() {
+    if (!window.roofv || typeof window.roofv.on !== "function") {
+      setTimeout(bindRoofVToGHL, 300);
+      return;
+    }
+    window.roofv.on("lead", function (evt) {
+      var d = (evt && evt.data) || {};
+      var fullName = (d.name || d.fullName || "").trim();
+      var parts = fullName ? fullName.split(/\s+/) : [];
+      var params = new URLSearchParams();
+      params.append("first_name", d.firstName || parts[0] || "RoofV Lead");
+      params.append("last_name", d.lastName || parts.slice(1).join(" ") || "");
+      params.append("phone_number", d.phone || d.phoneNumber || "");
+      params.append("email_address", d.email || "");
+      params.append("street_address", d.address || d.label || "");
+      params.append("project_type", "Roofing (Instant Satellite Measurement)");
+      params.append("how_did_you_hear_about_us", "Website - RoofV Instant Calculator");
+      var details = [
+        d.address ? "Property: " + d.address : "",
+        d.squares ? "Roof Squares: " + d.squares : "",
+        d.areaSqFt || d.sqft ? "Roof Area: " + (d.areaSqFt || d.sqft) + " sq ft" : "",
+        d.pitch ? "Pitch: " + d.pitch : "",
+        d.message ? "Notes: " + d.message : ""
+      ].filter(Boolean).join(" | ");
+      params.append("notes", details || "Submitted via RoofV Instant Roof Measurement Widget");
+      fetch("https://leadconnectorhq.com", {
+        method: "POST",
+        mode: "no-cors",
+        body: params
+      }).catch(function () {});
+    });
+  }
+  bindRoofVToGHL();
+})();
+</script>
 </body>
 </html>
